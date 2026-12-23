@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>AtmosBR: atmosfera do Brasil em tempo real</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1118'/%3E%3Cpath d='M5 13h14a4 4 0 1 0-4-4M5 18h19a4 4 0 1 1-4 4M5 23h8' stroke='%2356d6c2' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map"></div>
+<canvas id="gl"></canvas>
+<canvas id="labels"></canvas>
+<div id="dim"></div>
+
+<div id="ui">
+  <header id="top">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path d="M3 12h17a4.5 4.5 0 1 0-4.5-4.5M3 18h22a4.5 4.5 0 1 1-4.5 4.5M3 24h9"/></svg>
+      <b>AtmosBR</b>
+    </div>
+    <div id="clock" class="num"></div>
+    <div id="live"><i></i><span>Conectando</span></div>
+    <nav>
+      <button data-open="sources"><span>Fontes</span><em id="srcbad"></em></button>
+      <button data-open="wall">Papel de parede</button>
+      <button id="hide" title="Ocultar interface (H)">Só o mapa</button>
+    </nav>
+  </header>
+
+  <aside id="left" class="panel">
+    <button class="fold" aria-label="Recolher camadas">Camadas</button>
+    <div class="scroll" id="layers"></div>
+  </aside>
+
+  <aside id="right" class="panel">
+    <button class="fold" aria-label="Recolher resumo">Agora no Brasil</button>
+    <div class="scroll" id="now"></div>
+  </aside>
+
+  <section id="bottom">
+    <div id="legend"></div>
+    <div id="time">
+      <div class="seg" id="mode">
+        <button data-m="live">Ao vivo</button><button data-m="loop">Última hora</button><button data-m="loop2">2 horas</button>
+      </div>
+      <button id="play" aria-label="Pausar animação"></button>
+      <div id="track" role="slider" aria-label="Linha do tempo" tabindex="0"><div id="ticks"></div><div id="fill"></div><div id="knob"></div></div>
+      <div id="stamp" class="num"></div>
+    </div>
+  </section>
+
+  <div id="card" class="panel" hidden></div>
+  <div id="tip" hidden></div>
+  <div id="zoom"><button data-z="1" aria-label="Aproximar">+</button><button data-z="-1" aria-label="Afastar">−</button><button data-z="0" aria-label="Brasil inteiro" title="Brasil inteiro">⌂</button></div>
+</div>
+
+<button id="show" title="Mostrar interface (H)">Mostrar painéis</button>
+
+<dialog id="sources"><form method="dialog"><header><h2>Fontes de dados</h2><button aria-label="Fechar">✕</button></header></form><div class="body" id="srclist"></div></dialog>
+<dialog id="wall"><form method="dialog"><header><h2>Papel de parede</h2><button aria-label="Fechar">✕</button></header></form><div class="body" id="wallform"></div></dialog>
+
+<div id="hud"><div id="hudt" class="num"></div><div id="hudp"></div><div id="huds"></div></div>
+<div id="attr">© <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · NOAA GOES-19 · <a href="https://www.rainviewer.com" target="_blank" rel="noopener">RainViewer</a> · INPE/CPTEC · INMET · CEMADEN · DECEA · <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> · adsb.lol · adsb.fi</div>
+<div id="boot"><div><b>AtmosBR</b><p id="bootmsg">Iniciando…</p></div></div>
+
+<script src="vendor/maplibre-gl.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

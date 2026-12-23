@@ -1,5 +1,12 @@
 # AtmosBR
 
+<img width="1901" height="889" alt="image" src="https://github.com/user-attachments/assets/aafdad07-fd62-4089-8912-a6310d19ce7c" />
+<img width="1909" height="895" alt="image" src="https://github.com/user-attachments/assets/5cbdba3e-f865-4942-9b74-25b755681102" />
+
+<img width="1378" height="756" alt="image" src="https://github.com/user-attachments/assets/474a387d-0f8e-45f7-be83-548472a95b91" />
+<img width="892" height="781" alt="image" src="https://github.com/user-attachments/assets/fab9fe68-7f4c-43a1-8f6c-2843e9392f25" />
+
+
 A atmosfera do Brasil em tempo real: nuvens, chuva, raios, vento, pressão, estações, aviões e navios num mapa escuro.
 Funciona como página no navegador e como papel de parede animado do Windows.
 
@@ -13,6 +20,9 @@ Funciona como página no navegador e como papel de parede animado do Windows.
 Se o Windows avisar que o arquivo veio da internet, clique em **Mais informações › Executar assim mesmo**.
 
 ## Papel de parede
+
+<img width="1895" height="1019" alt="image" src="https://github.com/user-attachments/assets/d27c9351-4319-4b96-ba9d-c847264e381e" />
+
 
 No alto da página, abra **Papel de parede**:
 
